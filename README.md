@@ -52,6 +52,9 @@ Create superuser: python manage.py createsuperuser
 
 ## 📸 Screenshots
 <img width="1366" height="764" alt="Blog" src="https://github.com/user-attachments/assets/2fd0602d-6abc-42ea-ac9c-bb4b2579c267" />
+<img width="1363" height="601" alt="image" src="https://github.com/user-attachments/assets/1821f08b-89c9-40b0-b88a-a4d65a02d133" />
+<img width="624" height="290" alt="blog3" src="https://github.com/user-attachments/assets/3dd14f69-175c-477b-94e7-48f17029c2c6" />
+<img width="916" height="590" alt="image" src="https://github.com/user-attachments/assets/12e9fb1e-7e84-433a-b485-cdd31e7e50c9" />
 
 
 ## 📌 Future Improvements

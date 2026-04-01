@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+
+{% block body %}
+{% load static %}
+ <head>
+    <script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+    <script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+
+</head> 
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card " >
+                <div class="card-header">
+                    <h4 class="text-center">Create Post</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action=" " id="myForm"  enctype="multipart/form-data" onsubmit="return validateForm()" >
+                        {% csrf_token %} 
+                        <div class="form-group">
+                            <label for="postTitle">Post Title</label>
+                            <input type="text" class="form-control" name="title" id="postTitle" placeholder="Enter post title">
+                            <small id="titleError" class="text-danger"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="image">Image URL</label>
+                            <input type="file" class="form-control" name="image" id="image" placeholder="Enter image URL">
+                            <small id="imageError" class="text-danger"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="postBody">Post Body</label>
+                            {% comment %} {{ form.postbody}} {% endcomment %}
+                             {{form.postbody }}
+                            {% comment %} <textarea class="form-control" name="postbody" id="postBody" rows="6" placeholder="Enter post body"></textarea> {% endcomment %}
+                            <small id="postbodyError" class="text-danger"></small>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">Create Post</button>
+                        <button type="submit" class="btn btn-primary mt-3" name="save_draft">Save as Draft</button>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
+
+{% block script%}
+    <script>
+        
+    </script>
+{% endblock %}
+
+{% comment %} 
+ <script>
+    function validateForm(event) {
+        var title = document.getElementById('title').value;
+        var image = document.getElementById('image').value;
+        var postbody = document.getElementById('postbody').value;
+
+
+        if (title === '' || image === '' || postbody === '') {
+            alert('All fields must be filled out');
+            event.preventDefault(); 
+        }
+    }
+</script>  {% endcomment %}
+
+
+ {% comment %} <script>
+    function validateForm(event) {
+        var title = document.getElementById('title').value;
+        var image = document.getElementById('image').value;
+        var postbody = document.getElementById('postbody').value;
+
+        if ( title.trim() === '' || image.trim() === '' || postbody.trim() === '') {
+            alert('Please fill out all fields');
+            event.preventDefault(); 
+        }
+    }
+</script>  {% endcomment %}
+
+
+ <script>
+    function validateForm() {
+        var title = document.getElementById("postTitle").value;
+        var image = document.getElementById("image").value;
+        var postBody = document.getElementById("postBody").value;
+
+        var titleError = document.getElementById("titleError");
+        var imageError = document.getElementById("imageError");
+        var postbodyError = document.getElementById("postbodyError");
+
+        titleError.innerHTML = "";
+        imageError.innerHTML = "";
+        postbodyError.innerHTML = "";
+
+
+        if (title === "") {
+            titleError.innerHTML = "Please enter a title";
+            return false;
+        }
+
+        if (image === "") {
+            imageError.innerHTML = "Please select an image";
+            return false;
+        }
+
+        if (postBody === "") {
+            postbodyError.innerHTML = "Please enter a post body";
+            return false;
+        }
+
+        return true; 
+    }
+</script>
+
+{% endblock body %}

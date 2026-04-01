@@ -1,0 +1,65 @@
+{%extends "base.html" %}
+
+{% block body %}
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-center">Sign Up</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" class="form-control" name="username" id="username" required placeholder="Enter your username">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <input type="email" class="form-control" name="email" id="email"  required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" class="form-control" name="psw1" id="password"  required placeholder="Enter your password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" class="form-control" name="con_psw" id="confirmPassword"  required placeholder="Confirm your password">
+                            <br><span class="psw">Alreday have an account <a href="{% url 'Login'%}">Login</a></span>
+                            <br>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">Sign Up</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    function validateForm(event) {
+        var username = document.getElementById('username').value;
+        var email = document.getElementById('email').value
+        ;
+        var password = document.getElementById('psw1').value;
+        var confirmPassword = document.getElementById('con_psw').value;
+
+        if (username === '' || email === '' || password === '' || confirmPassword === '') {
+            alert('All fields must be filled out');
+            event.preventDefault(); 
+        } else if (password !== confirmPassword) {
+            alert('Passwords do not match');
+            event.preventDefault();
+        }
+    }
+</script>
+
+{% endblock body %}

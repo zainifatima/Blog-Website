@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <title>Your Blog</title>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="#">Your Blog</a>
+  <!-- Add a login button or link here for user authentication -->
+</nav>
+
+<div class="container mt-4">
+  <!-- Blog posts -->
+  <div id="blogPosts"></div>
+
+  <!-- User dashboard (visible to logged-in users) -->
+  <div id="userDashboard" class="d-none mt-4">
+    <h4>User Dashboard</h4>
+    <div id="publishedPosts">
+      <h5>Published Posts</h5>
+      <!-- Display published posts for the logged-in user -->
+    </div>
+    <div id="draftPosts">
+      <h5>Draft Posts</h5>
+      <!-- Display draft posts for the logged-in user -->
+    </div>
+  </div>
+</div>
+
+<!-- Modal for displaying full blog post content -->
+<div class="modal fade" id="blogModal" tabindex="-1" role="dialog" aria-labelledby="blogModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="blogModalLabel">Blog Post</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script>
+  // Sample data (replace this with data from your backend)
+  const blogData = [
+    { id: 1, title: "Sample Post 1", image: "image1.jpg", body: "This is the content of Sample Post 1", author: "Author 1", draft: false },
+    { id: 2, title: "Sample Post 2", image: "image2.jpg", body: "This is the content of Sample Post 2", author: "Author 2", draft: true },
+    // Add more blog posts as needed
+  ];
+
+  // Function to render blog posts on the main page
+  function renderBlogPosts() {
+    const blogPostsContainer = document.getElementById("blogPosts");
+    blogPostsContainer.innerHTML = "";
+
+    blogData.forEach(post => {
+      const postCard = document.createElement("div");
+      postCard.className = "card mb-3";
+      postCard.innerHTML = `
+        <img src="${post.image}" class="card-img-top" alt="...">
+        <div class="card-body">
+          <h5 class="card-title">${post.title}</h5>
+          <p class="card-text">${post.body.substring(0, 100)}...</p>
+          <p class="card-text"><small class="text-muted">Author: ${post.author}</small></p>
+          <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#blogModal" onclick="displayFullPost(${post.id})">
+            Read More
+          </button>
+        </div>
+      `;
+
+      blogPostsContainer.appendChild(postCard);
+    });
+  }
+
+  // Function to display the full content of a blog post in the modal
+  function displayFullPost(postId) {
+    const post = blogData.find(p => p.id === postId);
+    const modalContent = document.getElementById("modalContent");
+    modalContent.innerHTML = `
+      <h5>${post.title}</h5>
+      <img src="${post.image}" class="img-fluid mb-3" alt="...">
+      <p>${post.body}</p>
+      <p><small class="text-muted">Author: ${post.author}</small></p>
+    `;
+  }
+
+  // Function to render the user dashboard (visible to logged-in users)
+  function renderUserDashboard() {
+    const userDashboard = document.getElementById("userDashboard");
+    const publishedPostsContainer = document.getElementById("publishedPosts");
+    const draftPostsContainer = document.getElementById("draftPosts");
+
+    // Sample user ID (replace this with the actual user ID after authentication)
+    const userId = 1;
+
+    // Filter blog posts for the logged-in user
+    const userPublishedPosts = blogData.filter(post => !post.draft && post.author === `Author ${userId}`);
+    const userDraftPosts = blogData.filter(post => post.draft && post.author === `Author ${userId}`);
+
+    // Display published posts in the dashboard
+    userPublishedPosts.forEach(post => {
+      const postItem = document.createElement("p");
+      postItem.textContent = post.title;
+      publishedPostsContainer.appendChild(postItem);
+    });
+
+    // Display draft posts in the dashboard
+    userDraftPosts.forEach(post => {
+      const postItem = document.createElement("p");
+      postItem.textContent = post.title;
+      draftPostsContainer.appendChild(postItem);
+    });
+
+    // Show the user dashboard
+    userDashboard.classList.remove("d-none");
+  }
+
+  // Call the initial rendering functions
+  renderBlogPosts();
+  // In a real application, call renderUserDashboard after user authentication
+  // renderUserDashboard();
+</script>
+
+</body>
+</html>

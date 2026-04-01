@@ -1,0 +1,74 @@
+{%extends "base.html" %}
+
+{% block body %}
+
+{% if messages %}
+  <ul>
+    {% for message in messages %}
+      <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+<div class="container mt-5" >
+  <div class="row justify-content-center " >
+    <div class="col-md-6" >
+      <div class="card">
+        <div class="card-header">
+          <h3 class="text-center">Login</h3>
+        </div>
+        <div class="card-body">
+          <form method="POST" action=" " id="myForm" onsubmit="return validateForm()">
+          {% csrf_token %}
+            <div class="form-group">
+              <label for="username"  class="form-label">Username: </label>
+              <input type="text" name="username" class="form-control" id="username" placeholder="Enter your username">
+              <small id="usernameError" class="text-danger"></small>
+            </div>
+            <div class="form-group">
+              <label for="psw" class="form-label">Password</label>
+              <input type="password" class="form-control" id="psw" name="psw" placeholder="Enter your password">
+              <small id="passwordError" class="text-danger"></small>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3" >Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function validateForm() {
+    var username = document.getElementById("username").value;
+    var psw = document.getElementById("psw").value;
+
+
+    var usernameError = document.getElementById("usernameError");
+    var passwordError = document.getElementById("passwordError");
+
+    var usernamePattern = /^[a-zA-Z0-9]+$/;
+    // /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+    var passwordPattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,}$/;
+    // /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/"
+
+    var isValid = true;
+    if (!username.match(usernamePattern)) {
+      usernameError.textContent = "Please enter a valid username";
+      isValid = false;
+    } else {
+      usernameError.textContent = "";
+    }
+    if (!psw.match(passwordPattern)) {
+      passwordError.textContent ="Minimum eight characters, at least one uppercase letter, one lowercase letter and one number";
+      isValid = false;
+    } else {
+      passwordError.textContent = "";
+    }
+    return isValid;
+  }
+</script>
+{% endblock body %}
+
+
+

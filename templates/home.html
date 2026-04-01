@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block body %}
+{% comment %} 
+<!-- slide coursule -->
+<div id="carouselExampleIndicators" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+      aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+      aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+      aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/static/images/laptop.jpg" class="d-block w-100 " style="height: 550px;" alt="error">
+        <div class="carousel-caption d-none d-md-block">
+         <h1>Welcome to Blog Website</h1>
+         <p>Share your thoughts and ideas with the world.</p>
+         <a href="{% url 'Login' %}" class="btn btn-primary create-post-button">Create Post</a>
+       </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/static/images/laptop.jpg" class="d-block w-100" style="height: 550px;" alt="error">
+        <div class="carousel-caption d-none d-md-block">
+        <h1>Welcome to Blog Website</h1>
+        <p>Share your thoughts and ideas with the world.</p>
+        <a href="{% url 'Login' %}" class="btn btn-primary create-post-button">Create Post</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="/static/images/laptop.jpg" class="d-block w-100" style="height: 550px;" alt="error">
+        <div class="carousel-caption d-none d-md-block">
+        <h1>Welcome to Blog Website</h1>
+        <p>Share your thoughts and ideas with the world.</p>
+        <a href="{% url 'Login' %}" class="btn btn-primary create-post-button">Create Post</a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+    data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" style="background-color: black; border: 1px solid white;"
+      aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+    data-bs-slide="next">
+    <span class="carousel-control-next-icon" style="background-color: black; border: 1px solid white;"
+      aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+<!-- Blog Content -->
+<div class="container mt-5">
+  <h2 class="mb-4">Blog Posts</h2>
+  
+  <div class="row gy-4">
+    
+      <!-- Sample Blog Post 1 -->
+      {% for data in form %}
+      <div class="col-md-4">
+          <div class="card blog-post h-100">
+              <img src= {{ data.image.url }} height="30" width="{% widthratio 175 200 100 %}" class="card-img-top" alt="Post 1 Image" > 
+              <div class="card-body">
+                  <p class="card-text">Author: {{data.author}}</p>
+                  <h5 class="card-title">{{data.title}}</h5>
+                  <p class="card-text">{{data.postbody |truncatewords_html:25 }}</p>
+                  <p class="card-text">Created on:{{ data.created_at | date:"F j, Y" }}</p>
+                  <a href="{% url 'blogdetails' data.id %}" class="btn btn-primary ">Read More <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+          </div>
+      </div>
+      {% endfor %} {% endcomment %}
+
+      {% comment %} <!-- Sample Blog Post 2 -->
+      <div class="col-md-4">
+          <div class="card blog-post">
+              <img src="/static/images/laptop.jpg" class="card-img-top" alt="Post 2 Image"> <!-- Replace 'post2-image.jpg' with your image URL -->
+              <div class="card-body">
+                  <h5 class="card-title">Post Title 2</h5>
+                  <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. ...</p>
+                  <a href="#" class="btn btn-primary">Read More</a>
+              </div>
+          </div>
+      </div>
+
+      <!-- Add more blog posts here -->
+
+      <div class="col-md-4">
+          <div class="card blog-post">
+              <img src="/static/images/laptop.jpg" class="card-img-top" alt="Post 2 Image"> <!-- Replace 'post2-image.jpg' with your image URL -->
+              <div class="card-body">
+                  <h5 class="card-title">Post Title 2</h5>
+                  <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. ...</p>
+                  <a href="#" class="btn btn-primary">Read More</a>
+              </div>
+          </div>
+      </div> {% endcomment %}
+
+  {% comment %} </div>
+</div> {% endcomment %}
+
+
+
+
+<div id="carouselExampleIndicators" class="carousel slide">
+  <div class="carousel-indicators">
+      {% for index in carousel_items|slice:":4" %}
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ forloop.counter0 }}"
+                  {% if forloop.first %}class="active"{% endif %}></button>
+      {% endfor %}
+  </div>
+  <div class="carousel-inner">
+      {% for item in carousel_items|slice:":4" %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+              {% if forloop.first %}
+                  <img src="{{ item.image }}" class="d-block w-100" style="height: 550px;" alt="error">
+                  <div class="carousel-caption d-none d-md-block">
+                      <h1>{{ item.title }}</h1>
+                      <p>{{ item.subtitle }}</p>
+                      <a href="{{ item.button_url }}" class="btn btn-primary create-post-button">{{ item.button_text }}</a>
+                  </div>
+              {% else %}
+                  <img src="{{ item.image.url }}" class="d-block w-100" style="height: 550px;" alt="error">
+                  <div class="carousel-caption d-none d-md-block">
+                      <h5>{{ item.title }}</h5>
+                      <p>Created on: {{ item.created_at | date:"F j, Y" }}</p>
+                      <a href="{% url 'blogdetails' item.id %}" class="btn btn-primary">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+              {% endif %}
+          </div>
+      {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" style="background-color: black; border: 1px solid white;"
+            aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+          data-bs-slide="next">
+      <span class="carousel-control-next-icon" style="background-color: black; border: 1px solid white;"
+            aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- Blog Content -->
+<div class="container mt-5">
+  <h2 class="mb-4">Blog Posts</h2>
+
+  <div class="row gy-4">
+      {% for data in form %}
+      
+          <div class="col-md-4">
+              <div class="card blog-post h-100">
+                  <img src="{{ data.image.url }}" height="30" width="{% widthratio 175 200 100 %}" class="card-img-top"
+                       alt="Post 1 Image">
+                  <div class="card-body">
+                      <p class="card-text">Author: {{ data.author }}</p>
+                      <h5 class="card-title">{{ data.title }}</h5>
+                      <p class="card-text">{{ data.postbody | truncatewords_html:25 | safe }}</p>
+                      <p class="card-text">Created on:{{ data.created_at | date:"F j, Y" }}</p>
+                      <a href="{% url 'blogdetails' data.id %}" class="btn btn-primary ">Read More <i
+                              class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+              </div>
+          </div>
+      {% endfor %}
+  </div>
+</div>
+
+
+  {% endblock  %} 

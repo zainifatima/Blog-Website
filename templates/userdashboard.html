@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block body %}
+{% comment %} 
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 ">
+            <div class="sidebar-sticky height:120px; py-5px">
+              
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'createpost'%}">Create Post</a>  
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#viewPost">View Post</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#viewDraft">View Draft</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Posts</h1>
+            </div>
+
+            <div class="card mb-3" style="max-width: 940px;">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="/static/images/laptop.jpg" class="img-fluid rounded-start" alt="...">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> 
+            <div class="card mb-3" style="max-width: 940px;">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="/static/images/laptop.jpg" class="img-fluid rounded-start" alt="...">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> 
+
+            <div class="card mb-3" style="max-width: 940px;">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="/static/images/laptop.jpg" class="img-fluid rounded-start" alt="...">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">Card title</h5>
+                      <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                      <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> 
+               {% endcomment %}
+
+
+            
+            <!-- Display all posts here -->
+            {% comment %} <div class="row">
+                <div class="col-md-12">
+                    <h4>Create Post 1</h4>
+                    <p>This is the content of create post 1.</p>
+                    <hr>
+                </div>
+                <div class="col-md-12">
+                    <h4>Create Post 2</h4>
+                    <p>This is the content of create post 2.</p>
+                    <hr>
+                </div>
+                <div class="col-md-12">
+                    <h4>Draft 1</h4>
+                    <p>This is the content of draft 1.</p>
+                    <hr>
+                </div>
+                <!-- Add more posts as needed -->
+                {% comment %}  {% endcomment %}
+             
+           
+{% comment %}             
+        </main>
+    </div>
+</div> {% endcomment %}
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 ">
+            <div class="sidebar-sticky py-5">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'createpost' %}">Create Post</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_post' %}">View Post</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'draft_post' %}">View Draft</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">All Blogs</h1>
+            </div>
+
+            <!-- Display all posts as Bootstrap cards -->
+            <div class="row">
+                {% for data in form %}
+                <div class="col-md-12">
+                    <!-- Card 1 -->
+                
+                    <div class="card" style="pointer-events: none;">
+                        <div class="row no-gutters">
+                            <div class="col-md-2">
+                                <img src={{ data.image.url}} width="150px" height="120px" ></a></td>
+                                {% comment %} <img src="/static/images/laptop.jpg" class="card-img" alt="Post Image 1"> {% endcomment %}
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <p>{{data.author}}</p>
+                                    <h5 class="card-title">{{data.title}}</h5>
+                                    <p class="card-text">{{data.postbody |truncatewords_html:18 | safe}}</p>
+                                    <div class="text-right">
+                                        <button class="btn btn-primary mx-2">View</button>
+                                        <button class="btn btn-warning mx-2">Edit</button>
+                                        <button class="btn btn-danger mx-2">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                </div>{% endfor %}
+                {% comment %} <div class="col-md-12">
+                    <!-- Card 2 -->
+                    <div class="card">
+                        <div class="row no-gutters">
+                            <div class="col-md-4">
+                                <img src="/static/images/laptop.jpg" class="card-img" alt="Post Image 2">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Create Post 2</h5>
+                                    <p class="card-text">This is the content of create post 2.</p>
+                                    <div class="text-right">
+                                        <button class="btn btn-primary">View</button>
+                                        <button class="btn btn-warning">Edit</button>
+                                        <button class="btn btn-danger">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                </div>
+                <div class="col-md-12">
+                    <!-- Card 3 -->
+                    <div class="card">
+                        <div class="row no-gutters">
+                            <div class="col-md-4">
+                                <img src="/static/images/laptop.jpg" class="card-img" alt="Draft Image 1">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Draft 1</h5>
+                                    <p class="card-text">This is the content of draft 1.</p>
+                                    <div class="text-right">
+                                        <button class="btn btn-primary">View</button>
+                                        <button class="btn btn-warning">Edit</button>
+                                        <button class="btn btn-danger">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                </div> {% endcomment %}
+                <!-- Add more cards as needed -->
+            </div>
+        </main>
+    </div>
+</div>
+
+
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+
+
+
+
+
+{% endblock body %}

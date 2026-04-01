@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 ">
+            <div class="sidebar-sticky py-5">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'createpost' %}">Create Post</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_post' %}">View Post</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'draft_post' %}">View Draft</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Draft</h1>
+            </div>
+
+            <!-- Display all posts as Bootstrap cards -->
+            <div class="row">
+                {% for data in form %}
+                {% if data.draft %}
+                <div class="col-md-12">
+                    <!-- Card 1 -->
+                
+                    <div class="card" style="pointer-events: none;">
+                        <div class="row no-gutters">
+                            <div class="col-md-2">
+                                <img src={{ data.image.url}} width="150px" height="120px" ></a></td>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <p>{{data.author}}</p>
+                                    <h5 class="card-title">{{data.title}}</h5>
+                                    <p class="card-text">{{data.postbody |truncatewords_html:18 }}</p>
+                                    <div class="text-right">
+                                        <button class="btn btn-primary mx-2">View</button>
+                                        <button class="btn btn-warning mx-2">Edit</button>
+                                        <button class="btn btn-danger mx-2">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock body %}
+
+
